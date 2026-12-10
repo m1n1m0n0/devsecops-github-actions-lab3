@@ -1,0 +1,67 @@
+$ GitHub Actions run 48446626585 (push to main, commit 68f3031) - key lines from each job log
+
+--- Python Unit Tests (3.11) / Run tests
+platform linux -- Python 3.11.18, pytest-9.0.3, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+tests/test_app.py::test_home PASSED                                      [ 50%]
+tests/test_app.py::test_health PASSED                                    [100%]
+============================== 2 passed in 0.09s ===============================
+
+--- Python Unit Tests (3.12) / Run tests
+platform linux -- Python 3.12.16, pytest-9.0.3, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+tests/test_app.py::test_home PASSED                                      [ 50%]
+tests/test_app.py::test_health PASSED                                    [100%]
+============================== 2 passed in 0.11s ===============================
+
+--- Gitleaks Secret Scan / Run Gitleaks
+gitleaks version: 8.24.3
+1:14AM INF 5 commits scanned.
+1:14AM INF no leaks found
+✅ No leaks detected
+
+--- Semgrep SAST / Scan source code
+ • Findings: 0 (0 blocking)
+ • Targets scanned: 1
+Ran 151 rules on 1 file: 0 findings.
+
+--- Dependency Vulnerability Scan / Scan dependencies
+No known vulnerabilities found
+
+--- Checkov IaC Scan / Scan Terraform
+terraform scan results:
+Passed checks: 17, Failed checks: 0, Skipped checks: 3
+
+--- Checkov IaC Scan / Scan Dockerfile
+dockerfile scan results:
+Passed checks: 65, Failed checks: 0, Skipped checks: 0
+
+--- Docker Build and Trivy Scan / Upload SARIF report
+Successfully uploaded results
+Analysis upload status is complete.
+
+--- Docker Build and Trivy Scan / Enforce security gate
+Report Summary
+│ secure-api image, tag = commit 68f3031 (debian 13.8)                         │   debian   │        0        │    -    │
+- '0': Clean (no security findings detected)
+
+--- Docker Build and Trivy Scan / Upload SBOM and image
+With the provided path, there will be 2 files uploaded
+Uploading artifact: secure-build-68f303199024903396ed32ee18d9591f8db85a2c.zip
+Artifact secure-build-68f303199024903396ed32ee18d9591f8db85a2c successfully finalized. Artifact ID 16354476939
+Artifact secure-build-68f303199024903396ed32ee18d9591f8db85a2c has been successfully uploaded! Final size is 63011163 bytes. Artifact ID is 16354476939
+Artifact download URL: https://github.com/m1n1m0n0/devsecops-github-actions-lab3/actions/runs/48446626585/artifacts/16354476939
+
+--- Docker Build and Trivy Scan / Sign and attest artifact
+Attestation type: SBOM
+Attestation created for image.tar@sha256:6ff2327af2b2f3d91a20c22682a8dbb09aa5c31b92588ac961063618872de91b
+Attestation signature uploaded to Rekor transparency log
+https://search.sigstore.dev?logIndex=4321253486
+Attestation uploaded to repository
+https://github.com/m1n1m0n0/devsecops-github-actions-lab3/attestations/78989533
+
+--- Secrets Handling / Check secret availability
+Secret is not configured
+
+--- Production Deployment
+Production deployment approved
+Deploying secure application...
+Deployment completed successfully

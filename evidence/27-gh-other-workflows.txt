@@ -1,0 +1,27 @@
+$ gh run list   (all workflow runs after the push)
+
+success  Complete DevSecOps Pipeline  pull_request  dependabot/pip/pytest-9.2.0  48446744160
+success  Events Demo                  pull_request  dependabot/pip/pytest-9.2.0  48446744033
+success  Dependabot Updates           dynamic       main                         48446634499
+success  Dependabot Updates           dynamic       main                         48446633370
+success  Dependabot Updates           dynamic       main                         48446628488
+success  My First Workflow            push          main                         48446626904
+success  Events Demo                  push          main                         48446626809
+success  Dependabot Updates           dynamic       main                         48446626587
+success  Complete DevSecOps Pipeline  push          main                         48446626585
+
+$ gh run view 48446626904 --log   (My First Workflow / Display message)
+GitHub Actions is working
+
+$ gh run view 48446626809 --log   (Events Demo, push)
+Event: push
+Branch: main
+Repository: m1n1m0n0/devsecops-github-actions-lab3
+
+$ gh run view 48446744033 --log   (Events Demo, pull_request from Dependabot)
+Event: pull_request
+Branch: 1/merge
+Repository: m1n1m0n0/devsecops-github-actions-lab3
+
+$ gh pr list --state all   (Dependabot, section 14)
+#1  Bump pytest from 9.0.3 to 9.2.0  [dependabot/pip/pytest-9.2.0]  by app/dependabot

@@ -1,0 +1,19 @@
+$ gh api repos/m1n1m0n0/devsecops-github-actions-lab3/code-scanning/analyses and /alerts   (Security -> Code scanning)
+
+analysis: tool=Trivy 0.70.0  ref=refs/pull/1/merge  results=193  created=2026-12-10T01:15:42Z
+analysis: tool=Trivy 0.70.0  ref=refs/heads/main  results=193  created=2026-12-10T01:14:46Z
+
+open alerts on main by severity (distinct rules):
+     12 high
+     36 low
+     33 medium
+     14 note
+
+example alert (highest severity):
+rule: CVE-2026-8643
+severity: high
+description: python-pip: Path traversal via malicious entry point name in pip wheel installation allows arbitrary file overwrite
+location: usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA
+message: Package: pip | Installed Version: 25.0.1 | Vulnerability CVE-2026-8643 | Severity: MEDIUM | Fixed Version: 26.1.2 | Link: [CVE-2026-8643](https://avd.aquasec.com/nvd/cve-2026-8643)
+
+note: GitHub shows the CVSS-based security severity (high); Trivy rated this one MEDIUM, so the HIGH/CRITICAL gate did not block it.

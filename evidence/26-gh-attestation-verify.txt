@@ -1,0 +1,25 @@
+$ gh run download 48446626585 -n secure-build-68f303199024903396ed32ee18d9591f8db85a2c
+  63414784 bytes  image.tar
+  210499 bytes  sbom.cdx.json
+
+$ sha256sum image.tar
+6ff2327af2b2f3d91a20c22682a8dbb09aa5c31b92588ac961063618872de91b  image.tar
+
+$ gh attestation verify image.tar --repo m1n1m0n0/devsecops-github-actions-lab3 --predicate-type https://cyclonedx.org/bom --format json  (summary)
+verified: yes
+predicate type: https://cyclonedx.org/bom
+subject: image.tar sha256:6ff2327af2b2f3d91a20c22682a8dbb09aa5c31b92588ac961063618872de91b
+signed by workflow: https://github.com/m1n1m0n0/devsecops-github-actions-lab3/.github/workflows/secure-pipeline.yml@refs/heads/main
+issuer: https://token.actions.githubusercontent.com
+trigger: push
+commit: 68f303199024903396ed32ee18d9591f8db85a2c
+runner: github-hosted
+[exit code: 0]
+
+$ gh attestation verify image.tar --repo m1n1m0n0/CICDprojects --predicate-type https://cyclonedx.org/bom   (negative test: wrong repository)
+
+Error: HTTP 404: Not Found (https://api.github.com/repos/m1n1m0n0/CICDprojects/attestations/sha256:6ff2327af2b2f3d91a20c22682a8dbb09aa5c31b92588ac961063618872de91b?per_page=30&predicate_type=https%3A%2F%2Fcyclonedx.org%2Fbom)
+[exit code: 1]
+
+$ gh api repos/m1n1m0n0/devsecops-github-actions-lab3/attestations/sha256:<digest> --jq '.attestations|length'
+1
