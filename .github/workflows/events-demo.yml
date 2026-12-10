@@ -1,0 +1,35 @@
+name: Events Demo
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: "30 3 * * 1"   # every Monday 03:30 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  demonstrate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show event
+        run: |
+          echo "Event: ${{ github.event_name }}"
+
+      - name: Show branch
+        run: |
+          echo "Branch: ${{ github.ref_name }}"
+
+      - name: Show repository
+        run: |
+          echo "Repository: ${{ github.repository }}"
