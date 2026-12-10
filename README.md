@@ -33,6 +33,8 @@ push / pull request
 | `.github/workflows/advanced-exercises.yml` | Section 22 – exercises 1-12 |
 | `.github/workflows/reusable-tests.yml` | Section 22 exercise 8 – reusable workflow (`workflow_call`) |
 | `.github/dependabot.yml` | Section 14 – weekly pip and GitHub Actions updates |
+| `evidence/` | Output of every local run below (00-22) |
+| `LAB 3 - DevSecOps Automation - Report.docx` | Lab report |
 
 Section 22 exercises in `advanced-exercises.yml`: 1 `workflow_dispatch` choice input · 2 weekly `schedule` scan ·
 3 `needs` · 4 `if: always()` report upload · 5 pip cache · 6 JUnit test reports as artifacts · 7 Python matrix ·

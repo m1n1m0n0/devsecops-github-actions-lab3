@@ -1,0 +1,9 @@
+$ checkov -f Dockerfile --framework dockerfile --quiet --compact
+
+dockerfile scan results:
+
+Passed checks: 65, Failed checks: 0, Skipped checks: 0
+
+
+
+[exit code: 0]

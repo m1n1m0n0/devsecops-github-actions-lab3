@@ -1,0 +1,11 @@
+$ actionlint   (all workflows in .github/workflows)
+
+advanced-exercises.yml
+events-demo.yml
+first-workflow.yml
+reusable-tests.yml
+secure-pipeline.yml
+
+no problems found in any workflow
+
+[exit code: 0]

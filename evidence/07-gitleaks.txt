@@ -1,0 +1,7 @@
+$ gitleaks git . --log-opts=--all --redact   (all branches)
+
+12:51AM INF 8 commits scanned.
+12:51AM INF scanned ~25788 bytes (25.79 KB) in 345ms
+12:51AM INF no leaks found
+
+[exit code: 0]
