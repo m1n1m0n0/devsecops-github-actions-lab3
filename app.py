@@ -14,6 +14,11 @@ def home():
     })
 
 
+@app.route("/version")
+def version():
+    return jsonify({"version": os.environ.get("APP_VERSION", "1.0.0")}), 200
+
+
 @app.route("/health")
 def health():
     return jsonify({"status": "healthy"}), 200
