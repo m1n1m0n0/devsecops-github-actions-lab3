@@ -1,0 +1,279 @@
+name: Complete DevSecOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+concurrency:
+  group: secure-pipeline-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: read-only by default; jobs add only what they need.
+permissions:
+  contents: read
+
+# Every action is pinned to the full commit SHA of a verified release (lab section 21).
+# Dependabot (.github/dependabot.yml) proposes updates to these pins.
+
+jobs:
+
+  # JOB 1: UNIT TESTING
+
+  test:
+    name: Python Unit Tests
+
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest -v
+
+
+  # JOB 2: SECRET SCANNING
+
+  secrets-scan:
+    name: Gitleaks Secret Scan
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout full Git history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+
+  # JOB 3: SAST SCANNING
+
+  sast:
+    name: Semgrep SAST
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Semgrep
+        run: pip install semgrep
+
+      - name: Scan source code
+        run: semgrep scan --config p/python --error --metrics off .
+
+
+  # JOB 4: SOFTWARE COMPOSITION ANALYSIS
+
+  sca:
+    name: Dependency Vulnerability Scan
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: Scan dependencies
+        run: pip-audit -r requirements.txt
+
+
+  # JOB 5: INFRASTRUCTURE SCANNING
+
+  iac-scan:
+    name: Checkov IaC Scan
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Checkov
+        run: pip install checkov
+
+      - name: Scan Terraform
+        run: checkov -d infra --framework terraform --quiet
+
+      - name: Scan Dockerfile
+        run: checkov -f Dockerfile --framework dockerfile --quiet
+
+
+  # JOB 6: DOCKER BUILD AND SECURITY SCAN
+
+  container-security:
+    name: Docker Build and Trivy Scan
+
+    runs-on: ubuntu-latest
+
+    needs:
+      - test
+
+    permissions:
+      contents: read
+      security-events: write     # upload SARIF to Code scanning
+      id-token: write            # OIDC identity for Sigstore signing
+      attestations: write        # store the attestation
+      artifact-metadata: write   # link the attestation to the artifact
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t secure-api:${{ github.sha }} .
+
+      - name: Scan Docker image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: secure-api:${{ github.sha }}
+          format: sarif
+          output: trivy-results.sarif
+          severity: CRITICAL,HIGH
+          exit-code: "0"
+
+      - name: Upload SARIF report
+        if: always()
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: trivy-results.sarif
+
+      - name: Enforce security gate
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: secure-api:${{ github.sha }}
+          format: table
+          output: ""
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Generate SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: secure-api:${{ github.sha }}
+          format: cyclonedx
+          output: sbom.cdx.json
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          ignore-unfixed: false
+          exit-code: "0"
+
+      - name: Save Docker image
+        run: |
+          docker save secure-api:${{ github.sha }} \
+            -o image.tar
+
+      - name: Upload SBOM and image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: secure-build-${{ github.sha }}
+          path: |
+            sbom.cdx.json
+            image.tar
+
+      - name: Sign and attest artifact
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: image.tar
+          sbom-path: sbom.cdx.json
+
+
+  # JOB 7: SECRETS HANDLING (lab section 13)
+
+  secrets-demo:
+    name: Secrets Handling
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check secret availability
+        env:
+          DEMO_TOKEN: ${{ secrets.DEMO_API_TOKEN }}
+        run: |
+          if [ -z "$DEMO_TOKEN" ]; then
+            echo "Secret is not configured"
+          else
+            echo "Secret is configured"
+          fi
+
+
+  # JOB 8: PRODUCTION DEPLOYMENT
+
+  deploy:
+    name: Production Deployment
+
+    needs:
+      - test
+      - secrets-scan
+      - sast
+      - sca
+      - iac-scan
+      - container-security
+
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    environment: production
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Deployment approved
+        run: echo "Production deployment approved"
+
+      - name: Deploy application
+        run: |
+          echo "Deploying secure application..."
+          echo "Deployment completed successfully"
