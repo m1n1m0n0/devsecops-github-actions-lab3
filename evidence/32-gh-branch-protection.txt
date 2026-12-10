@@ -1,0 +1,31 @@
+$ gh api repos/m1n1m0n0/devsecops-github-actions-lab3/rulesets/29167387   (ruleset protect-main, summary)
+name: protect-main
+enforcement: active
+target: ~DEFAULT_BRANCH (the default branch, main)
+bypass actors: 0
+rules:
+  deletion            - branch cannot be deleted
+  non_fast_forward    - force pushes blocked
+  pull_request        - required approvals: 0, conversation resolution: true
+  required_status_checks:
+    - Python Unit Tests (3.11)
+    - Python Unit Tests (3.12)
+    - Gitleaks Secret Scan
+    - Semgrep SAST
+    - Dependency Vulnerability Scan
+    - Checkov IaC Scan
+    - Docker Build and Trivy Scan
+
+$ git push origin test/direct-push:main   (an empty test commit pushed straight to main)
+(earlier lines are cut off in the terminal screenshot; copied as shown)
+...actions-lab3/rules?ref=refs%2Fheads%2Fmain
+remote:
+remote: - Changes must be made through a pull request.
+remote:
+remote: - 7 of 7 required status checks are expected.
+remote:
+To https://github.com/m1n1m0n0/devsecops-github-actions-lab3.git
+ ! [remote rejected] test/direct-push -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/m1n1m0n0/devsecops-github-actions-lab3.git'
+
+main on GitHub after the attempt: 6eded8d (unchanged)
