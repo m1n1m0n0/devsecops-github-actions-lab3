@@ -1,0 +1,48 @@
+$ gh pr view 2   (Exercise A: feature/insecure-code)
+#2 Exercise A: insecure code for SAST testing
+state: CLOSED (closed without merging)
+branch: feature/insecure-code -> main
+commits: f6ac720 Add insecure code for testing | a239d76 Fix command injection: run ls with an argument list, no shell
+
+$ gh run view 48476425179   (pull_request run on f6ac720, the insecure commit)
+X feature/insecure-code Complete DevSecOps Pipeline m1n1m0n0/devsecops-github-actions-lab3#2 · 48476425179
+JOBS
+✓ Dependency Vulnerability Scan in 16s (ID 148912985244)
+✓ Gitleaks Secret Scan in 8s (ID 148912985584)
+✓ Python Unit Tests (3.11) in 7s (ID 148912985645)
+✓ Checkov IaC Scan in 26s (ID 148912985737)
+✓ Secrets Handling in 4s (ID 148912985788)
+X Semgrep SAST in 22s (ID 148912985824)
+  ✓ Set up job
+  ✓ Checkout code
+  ✓ Setup Python
+  ✓ Install Semgrep
+  X Scan source code
+  - Post Setup Python
+  ✓ Post Checkout code
+  ✓ Complete job
+✓ Python Unit Tests (3.12) in 11s (ID 148912985908)
+✓ Docker Build and Trivy Scan in 1m6s (ID 148913080656)
+- Production Deployment in 0s (ID 148913553558)
+
+$ gh run view 48476425179 --log-failed   (Semgrep SAST / Scan source code)
+    insecure_demo.py
+   ❯❯❱ python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+          ❰❰ Blocking ❱❱
+ • Findings: 1 (1 blocking)
+Process completed with exit code 1.
+
+$ gh run view 48476753391   (pull_request run on a239d76, the fix)
+✓ feature/insecure-code Complete DevSecOps Pipeline m1n1m0n0/devsecops-github-actions-lab3#2 · 48476753391
+JOBS
+✓ Gitleaks Secret Scan in 12s (ID 148914095118)
+✓ Secrets Handling in 3s (ID 148914095279)
+✓ Semgrep SAST in 21s (ID 148914095435)
+✓ Checkov IaC Scan in 32s (ID 148914095485)
+✓ Dependency Vulnerability Scan in 14s (ID 148914095524)
+✓ Python Unit Tests (3.11) in 9s (ID 148914095568)
+✓ Python Unit Tests (3.12) in 9s (ID 148914095617)
+✓ Docker Build and Trivy Scan in 1m4s (ID 148914172791)
+- Production Deployment (ID 148914640130)
+
+Production Deployment is skipped on pull_request runs (if: github.event_name != 'pull_request').

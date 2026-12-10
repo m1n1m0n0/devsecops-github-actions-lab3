@@ -1,0 +1,44 @@
+$ gh pr view 3   (end-to-end: feature/new-health-api)
+#3 Add version API
+state: MERGED, merge commit a7dde92
+branch: feature/new-health-api -> main
+commit: e20f7a4 Add version API
+opened 05:06:48 UTC, merged 05:07:11 UTC
+
+$ gh run view 48477026601   (pull_request run on the PR, finished after the merge)
+✓ feature/new-health-api Complete DevSecOps Pipeline m1n1m0n0/devsecops-github-actions-lab3#3 · 48477026601
+JOBS
+✓ Secrets Handling in 3s (ID 148915001310)
+✓ Semgrep SAST in 21s (ID 148915001502)
+✓ Python Unit Tests (3.12) in 8s (ID 148915001509)
+✓ Dependency Vulnerability Scan in 17s (ID 148915001602)
+✓ Gitleaks Secret Scan in 7s (ID 148915001626)
+✓ Checkov IaC Scan in 34s (ID 148915001685)
+✓ Python Unit Tests (3.11) in 10s (ID 148915001698)
+✓ Docker Build and Trivy Scan in 1m2s (ID 148915079054)
+- Production Deployment in 0s (ID 148915527569)
+finished 05:08:07 UTC
+
+$ gh run view 48477075986   (push run on main after the merge, commit a7dde92)
+✓ main Complete DevSecOps Pipeline · 48477075986
+JOBS
+✓ Secrets Handling in 3s (ID 148915163687)
+✓ Semgrep SAST in 19s (ID 148915163930)
+✓ Checkov IaC Scan in 33s (ID 148915164014)
+✓ Python Unit Tests (3.11) in 10s (ID 148915164087)
+✓ Python Unit Tests (3.12) in 14s (ID 148915164124)
+✓ Gitleaks Secret Scan in 7s (ID 148915164149)
+✓ Dependency Vulnerability Scan in 18s (ID 148915164158)
+✓ Docker Build and Trivy Scan in 1m7s (ID 148915273477)
+✓ Production Deployment in 4s (ID 148915761326)
+
+$ gh api repos/m1n1m0n0/devsecops-github-actions-lab3/actions/runs/48477075986/approvals
+approved by m1n1m0n0 for environment production
+
+$ gh run view 48477075986 --log   (Python Unit Tests (3.12) and Production Deployment)
+tests/test_app.py::test_home PASSED                                      [ 33%]
+tests/test_app.py::test_health PASSED                                    [ 66%]
+tests/test_app.py::test_version PASSED                                   [100%]
+============================== 3 passed in 0.12s ===============================
+Deploying secure application...
+Deployment completed successfully
