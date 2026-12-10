@@ -1,0 +1,35 @@
+$ semgrep scan --config p/python --error   (fixed insecure_demo.py, 6cf9d96)
+
+import subprocess
+
+
+def list_files(user_input):
+    subprocess.run(
+        ["ls", user_input],
+        shell=False,
+        check=True
+    )
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1 file tracked by git with 151 Code rules:
+  Scanning 1 file with 151 python rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 151
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+ • No ignore information available
+Ran 151 rules on 1 file: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+
+[exit code: 0]

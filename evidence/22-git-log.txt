@@ -1,0 +1,13 @@
+$ git log --oneline --graph --all
+
+* 6cf9d96 Fix command injection: run ls with an argument list, no shell
+* d919c22 Add insecure code for testing
+| * 7531ed0 Add version API
+|/  
+* 8ca788e Document the lab, local scan results and GitHub-side steps
+* 55d46ee Add complete DevSecOps pipeline, advanced exercises and Dependabot
+* 6098dba Add first GitHub Actions workflow and events demo
+* 32ac8cd Add Flask API, tests, Dockerfile and Terraform for the DevSecOps lab
+* 706c4e8 Initial commit
+
+[exit code: 0]

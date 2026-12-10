@@ -1,0 +1,17 @@
+$ docker build -t secure-api:v1 . ; docker run -d -p 5000:5000 ; curl /health and /
+
+sha256:e6c828ff19d304bdda4ecaf7826cc8130521c7793dc436d4229a976d65b78955
+image built: secure-api:v1
+$ curl http://localhost:5000/health
+{"status":"healthy"}
+
+$ curl http://localhost:5000/
+{"application":"DevSecOps Training API","security":"enabled","status":"running"}
+
+$ docker exec secure-api whoami
+appuser
+$ docker ps (health status)
+secure-api  secure-api:v1  Up 34 seconds (healthy)
+container removed
+
+[exit code: 0]

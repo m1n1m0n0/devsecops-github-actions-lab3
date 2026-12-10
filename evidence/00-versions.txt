@@ -1,0 +1,13 @@
+$ tool versions (2026-12-10 00:50 UTC)
+
+docker: 29.10.1
+Python 3.12.16
+Python 3.11.18
+semgrep 1.188.0
+checkov 3.4.14
+gitleaks v8.30.1
+Version: 0.76.1
+actionlint 1.7.12
+pip-audit 2.10.1
+
+[exit code: 0]
