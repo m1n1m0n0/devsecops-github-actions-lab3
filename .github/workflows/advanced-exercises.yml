@@ -1,0 +1,133 @@
+name: Advanced Exercises
+
+on:
+  # Exercise 1: manual input with workflow_dispatch
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Deployment environment"
+        required: true
+        type: choice
+        options:
+          - dev
+          - staging
+          - production
+      create_issue:
+        description: "Create a training issue (exercise 12)"
+        required: false
+        type: boolean
+        default: false
+
+  # Exercise 2: weekly scheduled scan (Mondays 04:00 UTC)
+  schedule:
+    - cron: "0 4 * * 1"
+
+# Exercise 10: least privilege - nothing by default, each job asks for what it needs
+permissions: {}
+
+# Exercise 11: concurrency group
+concurrency:
+  group: advanced-exercises-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  # Exercises 5, 6, 7: matrix, pip cache, uploaded test reports
+  matrix-tests:
+    name: Matrix tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python with pip cache
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests with a JUnit report
+        run: pytest -v --junitxml=reports/junit-${{ matrix.python-version }}.xml
+
+      # Exercise 4: if: always() on a reporting step
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-report-${{ matrix.python-version }}
+          path: reports/
+
+  # Exercise 8: call the reusable workflow
+  reusable:
+    name: Call reusable workflow
+    permissions:
+      contents: read
+    uses: ./.github/workflows/reusable-tests.yml
+    with:
+      python-version: "3.12"
+
+  # Exercise 2: scheduled security scan
+  weekly-scan:
+    name: Weekly dependency scan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Audit dependencies
+        run: |
+          pip install pip-audit
+          pip-audit -r requirements.txt
+
+  # Exercises 3 and 9: needs + a GitHub environment
+  deploy:
+    name: Deploy to ${{ inputs.environment || 'dev' }}
+    if: github.event_name == 'workflow_dispatch'
+    needs:
+      - matrix-tests
+      - reusable
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    permissions:
+      contents: read
+    steps:
+      - name: Display selected environment
+        run: echo "Selected ${{ inputs.environment }}"
+
+      - name: Show reusable workflow result
+        run: echo "Reusable tests ${{ needs.reusable.outputs.result }}"
+
+  # Exercise 12: GITHUB_TOKEN permissions (change issues: write to issues: read to see the 403)
+  create-issue:
+    name: Create training issue
+    if: github.event_name == 'workflow_dispatch' && inputs.create_issue
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Create training issue
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'GitHub Actions training issue',
+              body: 'Created automatically by GitHub Actions.'
+            });

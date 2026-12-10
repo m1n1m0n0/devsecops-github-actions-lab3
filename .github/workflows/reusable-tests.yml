@@ -1,0 +1,43 @@
+name: Reusable Python Tests
+
+# Exercise 8: a reusable workflow, called by advanced-exercises.yml.
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: "Python version to test with"
+        required: false
+        type: string
+        default: "3.12"
+    outputs:
+      result:
+        description: "Test result"
+        value: ${{ jobs.pytest.outputs.result }}
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    name: Reusable tests (Python ${{ inputs.python-version }})
+    runs-on: ubuntu-latest
+    outputs:
+      result: ${{ steps.run.outputs.result }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        id: run
+        run: |
+          pytest -v
+          echo "result=passed" >> "$GITHUB_OUTPUT"
