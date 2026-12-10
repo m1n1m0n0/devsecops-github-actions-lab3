@@ -33,7 +33,7 @@ push / pull request
 | `.github/workflows/advanced-exercises.yml` | Section 22 – exercises 1-12 |
 | `.github/workflows/reusable-tests.yml` | Section 22 exercise 8 – reusable workflow (`workflow_call`) |
 | `.github/dependabot.yml` | Section 14 – weekly pip and GitHub Actions updates |
-| `evidence/` | Local runs (00-22), GitHub run results (23-27) and screenshots |
+| `evidence/` | Local runs (00-22), GitHub run results (23-28) and screenshots |
 | `LAB 3 - DevSecOps Automation - Report.docx` | Lab report |
 
 Section 22 exercises in `advanced-exercises.yml`: 1 `workflow_dispatch` choice input · 2 weekly `schedule` scan ·
