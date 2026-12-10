@@ -1,4 +1,4 @@
-$ semgrep scan --config p/python --error   (insecure_demo.py from feature/insecure-code d919c22)
+$ semgrep scan --config p/python --error   (insecure_demo.py from feature/insecure-code f6ac720)
 
 import subprocess
 

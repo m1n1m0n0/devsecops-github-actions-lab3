@@ -1,4 +1,4 @@
-$ semgrep scan --config p/python --error   (fixed insecure_demo.py, 6cf9d96)
+$ semgrep scan --config p/python --error   (fixed insecure_demo.py, a239d76)
 
 import subprocess
 

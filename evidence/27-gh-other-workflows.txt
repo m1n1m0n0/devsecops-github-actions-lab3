@@ -1,0 +1,21 @@
+$ gh run list -c 01b888c   (runs started by the push of commit 01b888c)
+
+success  Complete DevSecOps Pipeline  push  main  48449693215
+success  Events Demo                  push  main  48449693216
+success  My First Workflow            push  main  48449693157
+
+$ gh run view 48449693157 --log   (My First Workflow / Display message)
+GitHub Actions is working
+
+$ gh run view 48449693216 --log   (Events Demo, push)
+Event: push
+Branch: main
+Repository: m1n1m0n0/devsecops-github-actions-lab3
+
+$ gh run view 48446744033 --log   (Events Demo, pull_request from Dependabot)
+Event: pull_request
+Branch: 1/merge
+Repository: m1n1m0n0/devsecops-github-actions-lab3
+
+$ gh pr list --state all   (Dependabot, section 14)
+#1  Bump pytest from 9.0.3 to 9.2.0  [dependabot/pip/pytest-9.2.0]  by app/dependabot

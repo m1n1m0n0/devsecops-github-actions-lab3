@@ -1,0 +1,23 @@
+$ gh run view 48449693215   (Complete DevSecOps Pipeline, push to main, commit 01b888c)
+
+
+✓ main Complete DevSecOps Pipeline · 48449693215
+Triggered via push about 15 minutes ago
+
+JOBS
+✓ Semgrep SAST in 24s (ID 148822414670)
+✓ Dependency Vulnerability Scan in 20s (ID 148822415018)
+✓ Gitleaks Secret Scan in 5s (ID 148822415030)
+✓ Python Unit Tests (3.12) in 12s (ID 148822415056)
+✓ Checkov IaC Scan in 35s (ID 148822415060)
+✓ Secrets Handling in 3s (ID 148822415076)
+✓ Python Unit Tests (3.11) in 9s (ID 148822415156)
+✓ Docker Build and Trivy Scan in 1m8s (ID 148822532261)
+✓ Production Deployment in 4s (ID 148823082476)
+
+ARTIFACTS
+gitleaks-results.sarif
+secure-build-01b888c5c723bd1db8187cd57819a1e30eeb961e
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/m1n1m0n0/devsecops-github-actions-lab3/actions/runs/48449693215
