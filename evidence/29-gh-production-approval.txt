@@ -1,0 +1,30 @@
+$ gh api repos/m1n1m0n0/devsecops-github-actions-lab3/environments/production   (deployment protection rules)
+rule: required_reviewers
+reviewers: m1n1m0n0
+prevent self-review: false
+
+$ gh run view 48475770882   (Complete DevSecOps Pipeline #12, run manually on main, commit 0ecf3ac)
+✓ main Complete DevSecOps Pipeline · 48475770882
+JOBS
+✓ Checkov IaC Scan in 27s (ID 148910837994)
+✓ Semgrep SAST in 27s (ID 148910838223)
+✓ Python Unit Tests (3.12) in 8s (ID 148910838237)
+✓ Python Unit Tests (3.11) in 13s (ID 148910838257)
+✓ Dependency Vulnerability Scan in 16s (ID 148910838267)
+✓ Gitleaks Secret Scan in 5s (ID 148910838323)
+✓ Secrets Handling in 4s (ID 148910838919)
+✓ Docker Build and Trivy Scan in 53s (ID 148910935537)
+✓ Production Deployment in 4s (ID 148911307376)
+
+$ gh api repos/m1n1m0n0/devsecops-github-actions-lab3/actions/runs/48475770882/approvals   (who approved the production deployment)
+approved by m1n1m0n0 for environment production
+
+timeline (UTC):
+  Docker Build and Trivy Scan: started 04:57:06, finished 04:57:59
+  Production Deployment: started 04:58:57, finished 04:59:01
+  Production Deployment waited for review between the end of Docker Build and Trivy Scan and its own start.
+
+$ gh run view 48475770882 --log   (Production Deployment)
+Production deployment approved
+Deploying secure application...
+Deployment completed successfully
