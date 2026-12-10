@@ -1,19 +1,13 @@
-$ gh run list   (all workflow runs after the push)
+$ gh run list -c 01b888c   (runs started by the push of commit 01b888c)
 
-success  Complete DevSecOps Pipeline  pull_request  dependabot/pip/pytest-9.2.0  48446744160
-success  Events Demo                  pull_request  dependabot/pip/pytest-9.2.0  48446744033
-success  Dependabot Updates           dynamic       main                         48446634499
-success  Dependabot Updates           dynamic       main                         48446633370
-success  Dependabot Updates           dynamic       main                         48446628488
-success  My First Workflow            push          main                         48446626904
-success  Events Demo                  push          main                         48446626809
-success  Dependabot Updates           dynamic       main                         48446626587
-success  Complete DevSecOps Pipeline  push          main                         48446626585
+success  Complete DevSecOps Pipeline  push  main  48449693215
+success  Events Demo                  push  main  48449693216
+success  My First Workflow            push  main  48449693157
 
-$ gh run view 48446626904 --log   (My First Workflow / Display message)
+$ gh run view 48449693157 --log   (My First Workflow / Display message)
 GitHub Actions is working
 
-$ gh run view 48446626809 --log   (Events Demo, push)
+$ gh run view 48449693216 --log   (Events Demo, push)
 Event: push
 Branch: main
 Repository: m1n1m0n0/devsecops-github-actions-lab3

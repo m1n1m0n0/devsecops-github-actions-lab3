@@ -1,13 +1,16 @@
-$ git log --oneline --graph --all
+$ git log --oneline --graph main feature/insecure-code feature/new-health-api
 
-* 6cf9d96 Fix command injection: run ls with an argument list, no shell
-* d919c22 Add insecure code for testing
-| * 7531ed0 Add version API
+* 01b888c Add GitHub run evidence and fix the lab report
+* a5a0ccc Add local scan evidence and the lab report
+| * a239d76 Fix command injection: run ls with an argument list, no shell
+| * f6ac720 Add insecure code for testing
 |/  
-* 8ca788e Document the lab, local scan results and GitHub-side steps
-* 55d46ee Add complete DevSecOps pipeline, advanced exercises and Dependabot
-* 6098dba Add first GitHub Actions workflow and events demo
-* 32ac8cd Add Flask API, tests, Dockerfile and Terraform for the DevSecOps lab
+| * e20f7a4 Add version API
+|/  
+* 06148e0 Document the lab, local scan results and GitHub-side steps
+* 30bb7be Add complete DevSecOps pipeline, advanced exercises and Dependabot
+* d31c12b Add first GitHub Actions workflow and events demo
+* 0c6796b Add Flask API, tests, Dockerfile and Terraform for the DevSecOps lab
 * 706c4e8 Initial commit
 
 [exit code: 0]
